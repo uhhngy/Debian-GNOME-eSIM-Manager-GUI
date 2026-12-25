@@ -1160,7 +1160,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _show_about(self) -> None:
         about = Adw.AboutDialog(
             application_name=APP_NAME,
-            application_icon="debian-gnome-esim-manager",
+            application_icon="io.github.uhhngy.EsimManager",
             version=VERSION,
             website="https://github.com/uhhngy/Debian-GNOME-eSIM-Manager-GUI",
             comments="Native GTK4/Libadwaita eUICC & APN manager for Debian GNOME (MBIM, QMI, AT, and PC/SC).",

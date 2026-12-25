@@ -6,7 +6,7 @@
   <action id="io.github.uhhngy.esimmanager.helper">
     <description>Manage eSIM (eUICC) profiles</description>
     <message>Authentication is required to access the cellular modem eUICC</message>
-    <icon_name>debian-gnome-esim-manager</icon_name>
+    <icon_name>io.github.uhhngy.EsimManager</icon_name>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

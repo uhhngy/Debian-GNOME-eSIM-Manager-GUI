@@ -31,7 +31,7 @@ Download and install the latest Debian `.deb` release of [`estkme-group/lpac`](h
 git clone https://github.com/uhhngy/Debian-GNOME-eSIM-Manager-GUI.git
 cd Debian-GNOME-eSIM-Manager-GUI
 ./build.sh
-sudo apt install ./debian-gnome-esim-manager_1.0.0_all.deb
+sudo apt install ./debian-gnome-esim-manager_*.deb
 ```
 
 Installing via `sudo apt install ./debian-gnome-esim-manager_*.deb` automatically pulls in recommended helper tools (`zbar-tools`, `poppler-utils`, `libqmi-utils`, `libmbim-utils`) along with GTK4/Libadwaita Python bindings.

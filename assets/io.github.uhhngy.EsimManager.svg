@@ -12,7 +12,7 @@
   <path d="M 32 14 H 78 L 106 42 V 108 A 10 10 0 0 1 96 118 H 32 A 10 10 0 0 1 22 108 V 24 A 10 10 0 0 1 32 14 Z"
         fill="url(#cardGrad)" stroke="#1c71d8" stroke-width="2"/>
   <path d="M 32 18 H 76 L 102 44 V 108 A 6 6 0 0 1 96 114 H 32 A 6 6 0 0 1 26 108 V 24 A 6 6 0 0 1 32 18 Z"
-        fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+        fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
   <rect x="38" y="54" width="52" height="44" rx="7" fill="url(#chipGrad)" stroke="#c68600" stroke-width="2"/>
   <line x1="38" y1="68" x2="90" y2="68" stroke="#b37400" stroke-width="2"/>
   <line x1="38" y1="84" x2="90" y2="84" stroke="#b37400" stroke-width="2"/>

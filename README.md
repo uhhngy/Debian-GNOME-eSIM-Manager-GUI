@@ -1,9 +1,5 @@
 # Debian GNOME eSIM Manager GUI
 
-A native **GTK4 + Libadwaita** desktop application for managing consumer eSIM (**SGP.22 eUICC**) profiles, QR code vouchers, GSMA notifications, and NetworkManager cellular APN profiles on Debian GNOME laptops.
-
-Designed to work cleanly across internal laptop WWAN modems (such as **Quectel EG25-G / EG25GGB** over QMI/AT and **Fibocom FM350-GL** over MBIM) as well as USB/ExpressCard **PC/SC** smartcard readers.
-
 ## Features
 - **Profiles Management**: List, enable, disable, rename, copy ICCID, and delete eSIM profiles stored on your removable eUICC in the SIM tray (or smartcard reader).
 - **QR Code & PDF Voucher Scanner**:
@@ -20,7 +16,7 @@ Designed to work cleanly across internal laptop WWAN modems (such as **Quectel E
 - **Bundled GSMA Root CA**: Combines Debian system CAs with the bundled public **GSMA RSP2 Root CI1** certificate for SM-DP+ TLS verification.
 - **NetworkManager APN Profiles**: View, connect/disconnect, create, edit, and delete GSM connections matched by SIM ICCID, with sensible defaults (roaming toggle, metered flag, IPv4 metric `1050` so Wi-Fi stays preferred).
 
-## Installation on Debian (e.g. ThinkPad X230 with Quectel EG25-G / X1 with FM350-GL)
+## Installation on Debian (ThinkPad X230 with Quectel EG25-G / X1 with FM350-GL)
 
 ### 1. Install `lpac` (LPA engine)
 Download and install the latest Debian `.deb` release of [`estkme-group/lpac`](https://github.com/estkme-group/lpac/releases) (or use your device's custom MBIM `lpac` build):
@@ -58,4 +54,3 @@ esim-manager
 
 ## License
 MIT — see [LICENSE](LICENSE).
-# Debian-GNOME-eSIM-Manager-GUI

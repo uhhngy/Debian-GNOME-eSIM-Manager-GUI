@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=eSIM Manager
+GenericName=eUICC Profile Manager
+Comment=Manage eUICC eSIM profiles, QR codes, and cellular APNs on Debian GNOME
+Exec=/usr/bin/esim-manager
+Icon=debian-gnome-esim-manager
+Terminal=false
+Categories=Network;Telephony;
+Keywords=eSIM;eUICC;SIM;WWAN;Modem;LPAC;QMI;MBIM;QR;APN;
+StartupWMClass=io.github.uhhngy.EsimManager

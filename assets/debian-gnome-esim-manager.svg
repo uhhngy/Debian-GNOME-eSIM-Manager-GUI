@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1a5fb4"/>
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f06b"/>
+      <stop offset="100%" stop-color="#e5a50a"/>
+    </linearGradient>
+  </defs>
+  <path d="M 32 14 H 78 L 106 42 V 108 A 10 10 0 0 1 96 118 H 32 A 10 10 0 0 1 22 108 V 24 A 10 10 0 0 1 32 14 Z"
+        fill="url(#cardGrad)" stroke="#1c71d8" stroke-width="2"/>
+  <path d="M 32 18 H 76 L 102 44 V 108 A 6 6 0 0 1 96 114 H 32 A 6 6 0 0 1 26 108 V 24 A 6 6 0 0 1 32 18 Z"
+        fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <rect x="38" y="54" width="52" height="44" rx="7" fill="url(#chipGrad)" stroke="#c68600" stroke-width="2"/>
+  <line x1="38" y1="68" x2="90" y2="68" stroke="#b37400" stroke-width="2"/>
+  <line x1="38" y1="84" x2="90" y2="84" stroke="#b37400" stroke-width="2"/>
+  <line x1="56" y1="54" x2="56" y2="98" stroke="#b37400" stroke-width="2"/>
+  <line x1="72" y1="54" x2="72" y2="98" stroke="#b37400" stroke-width="2"/>
+  <rect x="56" y="68" width="16" height="16" rx="2" fill="#f6d32d" stroke="#b37400" stroke-width="2"/>
+  <path d="M 48 40 A 18 18 0 0 1 74 40" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 54 46 A 10 10 0 0 1 68 46" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

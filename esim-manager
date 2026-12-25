@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+"""Launcher for Debian GNOME eSIM Manager."""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+if (ROOT / "esim_manager").is_dir():
+    sys.path.insert(0, str(ROOT))
+elif Path("/usr/lib/debian-gnome-esim-manager").is_dir():
+    sys.path.insert(0, "/usr/lib/debian-gnome-esim-manager")
+
+from esim_manager.app import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -7,7 +7,7 @@ from pathlib import Path
 APP_ID = "io.github.uhhngy.EsimManager"
 APP_NAME = "eSIM Manager"
 PKG_NAME = "debian-gnome-esim-manager"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_DIR.parent

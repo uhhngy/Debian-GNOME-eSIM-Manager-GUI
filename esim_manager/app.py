@@ -1355,19 +1355,15 @@ class MainWindow(Adw.ApplicationWindow):
     def schedule_post_switch_refresh(self, expect_refresh: bool) -> None:
         self.refresh_system_state()
         if expect_refresh:
-            for delay in (4, 10, 18):
+            # Only poll read-only ModemManager/NetworkManager state during SIM refresh;
+            # never open raw MBIM/QMI channels while ModemManager is re-probing the modem.
+            for delay in (4, 10, 18, 28):
                 GLib.timeout_add_seconds(delay, self._delayed_system_refresh)
-            GLib.timeout_add_seconds(12, self._delayed_euicc_refresh)
         else:
             self.load_euicc_snapshot()
 
     def _delayed_system_refresh(self) -> bool:
         self.refresh_system_state()
-        return False
-
-    def _delayed_euicc_refresh(self) -> bool:
-        if not self._busy and (self._modem_status.get("control_port_present") or self.settings.backend == "pcsc"):
-            self.load_euicc_snapshot()
         return False
 
     def _find_matching_apn(self, iccid: str) -> Optional[dict[str, Any]]:

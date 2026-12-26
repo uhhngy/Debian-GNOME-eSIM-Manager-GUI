@@ -959,8 +959,12 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
     if action == "profile_enable":
         iccid = validate_iccid(params.get("iccid"))
         auto_notify = bool(params.get("auto_notify", True))
+        # On internal cellular modems (MBIM/QMI/AT), enabling a profile immediately
+        # triggers a SIM refresh while ModemManager re-probes the control port;
+        # sending immediate MBIM/QMI notification commands can race and crash modem firmware.
+        defer_notify = backend.mode != "pcsc"
         before_seqs: set[int] = set()
-        if auto_notify:
+        if auto_notify and not defer_notify:
             try:
                 before_seqs = {
                     n["seqNumber"] for n in list_notifications(backend, req_id) if isinstance(n.get("seqNumber"), int)
@@ -973,8 +977,12 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
 
         processed: list[int] = []
         warnings: list[str] = []
-        if auto_notify:
+        if auto_notify and not defer_notify:
             processed, warnings = process_new_notifications(backend, req_id, before_seqs)
+        elif defer_notify:
+            warnings.append(
+                "Wait ~15s for SIM refresh to finish, then click Reload eUICC to send pending notifications."
+            )
         return {
             "id": req_id,
             "ok": True,
@@ -982,15 +990,16 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
                 "iccid": iccid,
                 "processed_notifications": processed,
                 "warnings": warnings,
-                "sim_refresh_expected": backend.mode != "pcsc",
+                "sim_refresh_expected": defer_notify,
             },
         }
 
     if action == "profile_disable":
         iccid = validate_iccid(params.get("iccid"))
         auto_notify = bool(params.get("auto_notify", True))
+        defer_notify = backend.mode != "pcsc"
         before_seqs = set()
-        if auto_notify:
+        if auto_notify and not defer_notify:
             try:
                 before_seqs = {
                     n["seqNumber"] for n in list_notifications(backend, req_id) if isinstance(n.get("seqNumber"), int)
@@ -1003,8 +1012,12 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
 
         processed = []
         warnings = []
-        if auto_notify:
+        if auto_notify and not defer_notify:
             processed, warnings = process_new_notifications(backend, req_id, before_seqs)
+        elif defer_notify:
+            warnings.append(
+                "Wait ~15s for SIM refresh to finish, then click Reload eUICC to send pending notifications."
+            )
         return {
             "id": req_id,
             "ok": True,
@@ -1012,7 +1025,7 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
                 "iccid": iccid,
                 "processed_notifications": processed,
                 "warnings": warnings,
-                "sim_refresh_expected": backend.mode != "pcsc",
+                "sim_refresh_expected": defer_notify,
             },
         }
 
@@ -1121,7 +1134,7 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
                 rc, obj, err = run_lpac(backend, ["profile", "enable", target_iccid], req_id)
                 extract_lpa_data(rc, obj, err, "profile enable")
                 enabled = True
-                if auto_notify:
+                if auto_notify and backend.mode == "pcsc":
                     p2, w2 = process_new_notifications(backend, req_id, before_seqs)
                     processed.extend(p2)
                     warnings.extend(w2)
